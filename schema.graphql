@@ -1,0 +1,69 @@
+type BridgeDeposit @entity {
+  id: ID!
+  intentId: String!
+  depositor: String!
+  # null means native ETH/chain token
+  token: String
+  amount: BigInt!
+  isNative: Boolean!
+  originChainId: Int!
+  blockTimestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: String!
+}
+
+type BridgeFill @entity {
+  id: ID!
+  intentId: String!
+  callTo: String!
+  callValue: BigInt!
+  # tx.from = solver/allocator executing the fill
+  solver: String!
+  destChainId: Int!
+  blockTimestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: String!
+  # populated when deposit with same intentId exists
+  latencyMs: BigInt
+}
+
+# Keyed by "chainId-hourEpoch"
+type HourlyVolume @entity {
+  id: ID!
+  chainId: Int!
+  hour: BigInt!
+  nativeVolume: BigInt!
+  erc20Volume: BigInt!
+  depositCount: Int!
+  fillCount: Int!
+  timestamp: BigInt!
+}
+
+# Keyed by solver address
+type SolverStat @entity {
+  id: ID!
+  solver: String!
+  fillCount: Int!
+  totalCallValue: BigInt!
+  lastActivity: BigInt!
+}
+
+# Keyed by chainId
+type ChainStat @entity {
+  id: ID!
+  chainId: Int!
+  totalDeposits: Int!
+  totalFills: Int!
+  nativeVolume: BigInt!
+  erc20Volume: BigInt!
+  lastUpdated: BigInt!
+}
+
+# Keyed by "originChainId-destChainId"
+type ChainPairStat @entity {
+  id: ID!
+  originChainId: Int!
+  destChainId: Int!
+  txCount: Int!
+  lastUpdated: BigInt!
+}

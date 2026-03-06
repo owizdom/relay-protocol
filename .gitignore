@@ -1,0 +1,29 @@
+### Dependencies
+node_modules/
+web/node_modules/
+
+### Envio generated
+generated/
+indexer/generated/
+
+### Next.js
+web/.next/
+web/out/
+web/.env.local
+
+### Build output
+dist/
+*.tsbuildinfo
+
+### Environment
+.env
+.env.local
+!.env.example
+
+### OS
+.DS_Store
+Thumbs.db
+
+### Logs
+*.log
+pino*.log

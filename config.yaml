@@ -1,0 +1,69 @@
+name: relay-analytics
+description: Cross-chain intent analytics for Relay Protocol
+
+unordered_multichain_mode: true
+
+field_selection:
+  transaction_fields:
+    - hash
+    - from
+    - gasUsed
+    - gasPrice
+
+networks:
+  - id: 1 # Ethereum
+    start_block: 21500000
+    contracts:
+      - name: RelayDepository
+        address: "0x4cD00E387622C35bDDB9b4c962C136462338BC31"
+
+  - id: 42161 # Arbitrum
+    start_block: 280000000
+    contracts:
+      - name: RelayDepository
+        address: "0x4cD00E387622C35bDDB9b4c962C136462338BC31"
+
+  - id: 8453 # Base
+    start_block: 23000000
+    contracts:
+      - name: RelayDepository
+        address: "0x4cD00E387622C35bDDB9b4c962C136462338BC31"
+
+  - id: 10 # Optimism
+    start_block: 127000000
+    contracts:
+      - name: RelayDepository
+        address: "0x4cD00E387622C35bDDB9b4c962C136462338BC31"
+
+  - id: 137 # Polygon
+    start_block: 65000000
+    contracts:
+      - name: RelayDepository
+        address: "0x4cD00E387622C35bDDB9b4c962C136462338BC31"
+
+  - id: 5000 # Mantle
+    start_block: 70000000
+    contracts:
+      - name: RelayDepository
+        address: "0x59916da825d2d2ec1bf878d71c88826f6633ecca"
+
+  - id: 59144 # Linea
+    start_block: 12000000
+    contracts:
+      - name: RelayDepository
+        address: "0x59916da825d2d2ec1bf878d71c88826f6633ecca"
+
+  - id: 1101 # Polygon zkEVM
+    start_block: 10000000
+    contracts:
+      - name: RelayDepository
+        address: "0x59916da825d2d2ec1bf878d71c88826f6633ecca"
+
+contracts:
+  - name: RelayDepository
+    abi_file_path: abis/RelayDepository.json
+    handler: src/EventHandlers.ts
+    events:
+      - event: RelayNativeDeposit
+      - event: RelayErc20Deposit
+      - event: RelayCallExecuted
